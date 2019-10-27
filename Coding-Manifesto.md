@@ -89,6 +89,12 @@ function getAsyncThing (cb) {
 ```
 - Destructure used properties at the top most, with this kind of pattern:
 ```js
+// wrong
+handleClickApply = () => {
+  this.submitResponse(this.state.name, this.state.email, this.state.phone)
+  this.props.onClick()
+}
+
 // right
 handleClickApply = () => {
   const { onClick } = this.props
@@ -101,29 +107,18 @@ handleClickApply = () => {
   this.submitResponse(name, email, phone)
   onClick()
 }
-
-// wrong
-handleClickApply = () => {
-  const { onClick } = this.props
-  const {
-    name,
-    email,
-    phone
-  } = this.state
-
-  this.submitResponse(this.state.name, this.state.email, this.state.phone)
-  this.props.onClick()
-}
 ```
-- Give upper most declaration (usually object destructuring) separate new line
+- Give upper most declarations (usually object destructuring and local vars) separate new line
 - Give if expression / conditional expression separate new line
 ```
 handleShowToast = () => {
+  let amount = 0
   const { users, onShowToast } = this.props
   
   const ids = users.map(user => user.uuid)
+  amount = ids.length  
 
-  if (ids > 0) {
+  if (amount > 0) {
     onShowToast()
   }
 }
@@ -142,7 +137,7 @@ class HomePage extends PureComponents {
     </div>
   }
   
-  // life cycle methods go here
+  // life cycle methods here
   componentDidMount () {
 
   }
