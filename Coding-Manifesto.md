@@ -98,7 +98,7 @@ handleClickApply = () => {
     phone
   } = this.state
   
-  submitResponse(name, email, phone)
+  this.submitResponse(name, email, phone)
   onClick()
 }
 
@@ -113,5 +113,43 @@ handleClickApply = () => {
 
   this.submitResponse(this.state.name, this.state.email, this.state.phone)
   this.props.onClick()
+}
+```
+- Give upper most declaration (usually object destructuring) separate new line
+- Give if expression / conditional expression separate new line
+```
+handleShowToast = () => {
+  const { users, onShowToast } = this.props
+  
+  const ids = users.map(user => user.uuid)
+
+  if (ids > 0) {
+    onShowToast()
+  }
+}
+```
+- Put react render method on top most after state declaration
+```
+class HomePage extends PureComponents {
+  state = {
+    user: null,
+    page: 1
+  }
+  
+  render () {
+    <div>
+      ...
+    </div>
+  }
+  
+  // life cycle methods go here
+  componentDidMount () {
+
+  }
+  
+  // other methods here
+  handleClick = () => {
+    ...
+  }
 }
 ```
