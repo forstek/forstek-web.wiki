@@ -87,3 +87,31 @@ function getAsyncThing (cb) {
     })
 }
 ```
+- Destructure used properties at the top most, with this kind of pattern:
+```js
+// right
+handleClickApply = () => {
+  const { onClick } = this.props
+  const {
+    name,
+    email,
+    phone
+  } = this.state
+  
+  submitResponse(name, email, phone)
+  onClick()
+}
+
+// wrong
+handleClickApply = () => {
+  const { onClick } = this.props
+  const {
+    name,
+    email,
+    phone
+  } = this.state
+
+  this.submitResponse(this.state.name, this.state.email, this.state.phone)
+  this.props.onClick()
+}
+```
