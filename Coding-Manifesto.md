@@ -38,7 +38,7 @@ feat: add hat wobble (#227)
 - Styling: Styled Components + CSS Modules
 - Asynchronous Requests: axios
 - Formatting: StandardJS
-- Type Checking: Flow
+- Type Checking: PropTypes
 - State Management: React's local state and Redux (with Redux-Thunk and Redux-Saga)
 - Routing: React Router
 - UI Components: React-bootstrap
