@@ -110,7 +110,7 @@ handleClickApply = () => {
 ```
 - Give upper most declarations (usually object destructuring and local vars) separate new line
 - Give if expression / conditional expression separate new line
-```
+```js
 handleShowToast = () => {
   let amount = 0
   const { users, onShowToast } = this.props
@@ -124,7 +124,7 @@ handleShowToast = () => {
 }
 ```
 - Put react render method on top most after state declaration
-```
+```js
 class HomePage extends PureComponents {
   state = {
     user: null,
