@@ -8,8 +8,8 @@ At Forstek we believe in good coding practice to deliver high-quality products. 
 - Use present tense in commits "upgrade dependencies" or "introduce custom error object"
 - Use [Conventional Commits][conventional-commits-url]:
 ```
-feat: add hat wobble (#227)
-^--^  ^------------^ ^----^
+feat: add hat wobble #227
+^--^  ^------------^ ^--^
 |     |              |
 |     |              +-> Issue number
 |     |
