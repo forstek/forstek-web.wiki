@@ -46,6 +46,79 @@ feat: add hat wobble #227
 - Time: moment.js or date-fns
 - Testing: Jest with Enzyme, Cypress
 
+## Project structure
+Below is the guideline for project structure.
+```
+.babelrc
+.env
+cypress.json
+doczrc.js
+package.json
+package-lock.json
+README.md
+/node_modules
+/public
+/cypress
+  utils.js (all testing helper functions here)
+  /examples (all example generated code from cypress put here)
+  /fixtures
+  /integration (test suites here)
+  /plugins
+  /support
+/src
+  /api
+    request.js (axios wrapper for easy api call)
+    user.js
+    page.js
+    ...
+  /assets
+    /images
+  /components (all stateless components goes here)
+    /Button
+      Button.mdx (documentation)
+      StyledComponents (component styling)
+      index.js
+      Button.test (jest/enzyme test)
+    /Input
+    /...
+  /constants
+    messages.js (all paragraph, dialog, popup, or toast message for users)
+    labels.js (all text in button, dropdown, etc)
+  /containers (all stateful components goes here)
+    /Homepage
+      index.js
+	  reducer.js
+	  selector.js (redux selector e.g. using reselect)
+	  actions.js
+	  constants.js (constants for redux actions)
+	  /components
+        /Sidenav (follow above pattern for components)
+          Sidenav.mdx
+          StyledComponents
+          index.js
+          Sidenav.test (jest/enzyme test)
+          /components
+            /...
+	/...
+  /utils
+    history.js (createBrowserHistory)
+    index.js (all helper functions goes here)
+  /styles
+    index.css (don't style without specific classname here!)
+  globalReducer.js
+  index.js (entry point)
+  store.js (Redux store)
+
+
+
+// next.js project
+project
+  components
+  containers
+  pages
+  ... follow above pattern
+```
+
 
 ## Code style
 
