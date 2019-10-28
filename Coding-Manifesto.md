@@ -82,16 +82,22 @@ README.md
     /Input
     /...
   /constants
-    messages.js (all paragraph, dialog, popup, or toast message for users)
-    labels.js (all text in button, dropdown, etc)
+    /messages (all paragraph, dialog, popup, or toast message for users (separate per language))
+      ar.js
+      en.js
+      id.js
+    /labels (all text in button, dropdown, etc (separate per language))
+      ar.js
+      en.js
+      id.js
   /containers (all stateful components goes here)
     /Homepage
       index.js
-	  reducer.js
-	  selector.js (redux selector e.g. using reselect)
-	  actions.js
-	  constants.js (constants for redux actions)
-	  /components
+      reducer.js
+      selector.js (redux selector e.g. using reselect)
+      actions.js
+      constants.js (constants for redux actions)
+      /components
         /Sidenav (follow above pattern for components)
           Sidenav.mdx
           StyledComponents
@@ -99,7 +105,7 @@ README.md
           Sidenav.test (jest/enzyme test)
           /components
             /...
-	/...
+      /...
   /utils
     history.js (createBrowserHistory)
     index.js (all helper functions goes here)
