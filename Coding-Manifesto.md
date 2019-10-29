@@ -227,3 +227,130 @@ class HomePage extends PureComponents {
   }
 }
 ```
+- Use fat arrow function assigned to class property instead of common function for UI Component methods
+```js
+class Navbar extends PureComponent {
+  state = {
+    menuId: null
+  }
+
+  render () {
+    <div>
+      <button onClick={this.handleClick}>Credits</button>
+    </div>
+  }
+
+  // wrong
+  handleClick (e) {
+    const { onClick } = this.props
+    const { menuId } = this.state
+
+    onClick(e, menuId)
+  }
+
+  // right
+  handleClick = (e) => {
+    const { onClick } = this.props
+    const { menuId } = this.state
+
+    onClick(e, menuId)
+  }
+}
+```
+- Function declaration should have a space before parentheses, but function call should not
+```js
+// wrong
+sortArray(array) {
+  array.sort ()  
+}
+
+// right
+sortArray (array) {
+  array.sort()
+}
+```
+- Sort constants, props alphabetically, wherever possible
+- Sort value props then handler props
+- Embed "on" in front of handler props name to distinguish it with value props
+- Embed "is"/"has"/"should" for boolean variable/props
+```js
+// wrong
+import {
+  SCREEN_DELETE,
+  USER_ADD,
+  SCREEN_MOVE,
+  SCREEN_ADD
+} from './constants'
+
+const Screen = (props) => {
+  const {
+    addScreenText,
+    screenAdd,
+    addUserText,
+    userAdd,
+    deleteScreenText,
+    screenDelete,
+    moveScreenText,
+    screenMove,
+    show
+  } = this.props
+
+  return (
+    show &&
+    <div>
+      <button onClick={userAdd}>
+        {addUserText}
+      </button>
+      <button onClick={screenAdd}>
+        {addScreenText}
+      </button>
+      <button onClick={screenDelete}>
+        {deleteScreenText}
+      </button>
+      <button onClick={screenMove}>
+        {moveScreenText}
+      </button>
+    </div>
+  )
+}
+
+// right
+import {
+  SCREEN_ADD,
+  SCREEN_DELETE,
+  SCREEN_MOVE,
+  USER_ADD
+} from './constants'
+
+const Screen = (props) => {
+  const {
+    addScreenText,      // value props first
+    addUserText,
+    deleteScreenText,
+    isShow,
+    moveScreenText,
+    onScreenAdd,        // then handler props
+    onScreenDelete,
+    onScreenMove,
+    onUserAdd
+  } = this.props
+
+  return (
+    isShow &&
+    <div>
+      <button onClick={onUserAdd}>
+        {addUserText}
+      </button>
+      <button onClick={onScreenAdd}>
+        {addScreenText}
+      </button>
+      <button onClick={onScreenDelete}>
+        {deleteScreenText}
+      </button>
+      <button onClick={onScreenMove}>
+        {moveScreenText}
+      </button>
+    </div>
+  )
+}
+```
