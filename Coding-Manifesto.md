@@ -228,7 +228,7 @@ class HomePage extends PureComponents {
 }
 ```
 - Use fat arrow function assigned to class property instead of common function for UI Component methods
-- Don't ever bind function on render method and use inline style, bad for performance
+- Don't bind function on render method and use inline style, bad for performance
 ```js
 class Navbar extends PureComponent {
   state = {
@@ -237,8 +237,15 @@ class Navbar extends PureComponent {
 
   render () {
     <div>
-      <button onClick={this.handleClick}>Credits</button>
-      <button onClick={this.handleClick2.bind(this)} style={{ borderColor: 'red' }}>Credits2</button> // very wrong!!! performance suffer because of this!
+      <button onClick={this.handleClick}>
+        Credits
+      </button>
+      <button
+        onClick={this.handleClick2.bind(this)}  // very wrong!!! 
+        style={{ borderColor: 'red' }}          // performance suffer because of these!
+      >
+        Credits2
+      </button> 
     </div>
   }
 
