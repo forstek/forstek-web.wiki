@@ -461,3 +461,111 @@ const Input = (props) => (
 
 export default pure(Input)
 ```
+- Make code horizontally concise and spread vertically
+```js
+// wrong
+handleClickScreenLink = (link) => {
+  // spread it vertically!
+  const { hasUserUpdatePrevilege, isAutomaticallyUpdate, isEditable, isShown } = link
+  if (hasUserUpdatePrevilege && isAutomaticallyUpdate && isEditable && isShown) {
+    screenLinks = this.changeScreenLinkColor( link, SCREEN_LINK_ACTIVE_COLOR, true, screenLinks)
+    this.setState({ screenLinks: screenLinks }) // redundant, use ES6 same property name assignment feature!
+  }
+
+}
+
+// right
+handleClickScreenLink = (link) => {
+  const {
+    hasUserUpdatePrevilege,
+    isAutomaticallyUpdate,
+    isEditable,
+    isShown
+  } = link
+
+  if ( hasUserUpdatePrevilege &&
+       isAutomaticallyUpdate &&
+       isEditable &&
+       isShown )
+  {
+    screenLinks = this.changeScreenLinkColor(
+      link,
+      SCREEN_LINK_ACTIVE_COLOR,
+      true,
+      screenLinks
+    )
+
+    this.setState({ screenLinks })
+  }
+}
+```
+- Gather all related functions close, with called functions below the function which is calling them
+- Called functions should be declared in correct order as called
+```js
+// wrong
+... other methods here
+
+updateContextMenuScreenHandlers = () => {
+  ...
+}
+
+... other methods here
+
+updateMenuAddTranslation = () => {
+  ...
+}
+
+... other methods here
+
+updateMenuConnectToScreen = () => {
+  ...
+}
+
+... other methods here
+
+updateMenuConnectScreen = () => {
+  ...
+}
+
+... other methods here
+
+generateContextMenuScreen = () => {
+  this.updateMenuAddTranslation()
+  this.updateMenuConnectToScreen(screenList)
+  this.updateMenuConnectScreen(selectedScreen, screen, screenList)
+  const handlers = this.updateContextMenuScreenHandlers(screenList, screen, selectedScreen)
+
+  return handlers
+}
+
+// right
+... other methods here
+
+generateContextMenuScreen = () => {
+  this.updateMenuAddTranslation()
+  this.updateMenuConnectToScreen(screenList)
+  this.updateMenuConnectScreen(selectedScreen, screen, screenList)
+  const handlers = this.updateContextMenuScreenHandlers(screenList, screen, selectedScreen)
+
+  return handlers
+}
+
+updateMenuAddTranslation = () => {
+  ...
+}
+
+updateMenuConnectToScreen = () => {
+  ...
+}
+
+updateMenuConnectScreen = () => {
+  ...
+}
+
+updateContextMenuScreenHandlers = () => {
+  ...
+}
+
+... other methods here
+
+```
