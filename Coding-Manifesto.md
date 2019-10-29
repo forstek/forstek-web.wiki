@@ -293,7 +293,7 @@ const Screen = (props) => {
     moveScreenText,
     screenMove,
     show
-  } = this.props
+  } = props
 
   return (
     show &&
@@ -333,7 +333,7 @@ const Screen = (props) => {
     onScreenDelete,
     onScreenMove,
     onUserAdd
-  } = this.props
+  } = props
 
   return (
     isShow &&
