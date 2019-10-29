@@ -193,14 +193,46 @@ handleClickApply = () => {
 handleShowToast = () => {
   let amount = 0
   const { users, onShowToast } = this.props
-  
+                                              // empty line here
   const ids = users.map(user => user.uuid)
   amount = ids.length  
-
+                                              // empty line here
   if (amount > 0) {
     onShowToast()
   }
 }
+```
+- Give empty line between this kind of destructuring
+```js
+  import React from 'react'
+  import { pure } from 'recompose'
+                                      // empty line here
+  import {
+    Button,
+    Input,
+    TextArea
+  } from 'components'
+                                      // empty line here
+  import {
+    SCREEN_ADD,
+    SCREEN_DELETE,
+    SCREEN_MOVE
+  } from 'constants'
+
+  ....
+
+  const { 
+    isLoading, 
+    messages, 
+    receiving,
+    receivingChannelId
+  } = this.state
+                                      // empty line here
+  const {
+    talking,
+    toast, 
+    topic 
+  } = this.props
 ```
 - Put react render method on top most after state declaration
 ```js
