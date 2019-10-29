@@ -503,31 +503,31 @@ handleClickScreenLink = (link) => {
 - Called functions should be declared in correct order as called
 ```js
 // wrong
-... other methods here
+// ... other methods here
 
 updateContextMenuScreenHandlers = () => {
   ...
 }
 
-... other methods here
+// ... other methods here
 
 updateMenuAddTranslation = () => {
   ...
 }
 
-... other methods here
+// ... other methods here
 
 updateMenuConnectToScreen = () => {
   ...
 }
 
-... other methods here
+// ... other methods here
 
 updateMenuConnectScreen = () => {
   ...
 }
 
-... other methods here
+// ... other methods here
 
 generateContextMenuScreen = () => {
   this.updateMenuAddTranslation()
@@ -539,7 +539,7 @@ generateContextMenuScreen = () => {
 }
 
 // right
-... other methods here
+// ... other methods here
 
 generateContextMenuScreen = () => {
   this.updateMenuAddTranslation()
@@ -566,6 +566,6 @@ updateContextMenuScreenHandlers = () => {
   ...
 }
 
-... other methods here
+// ... other methods here
 
 ```
