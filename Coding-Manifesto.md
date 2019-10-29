@@ -228,6 +228,7 @@ class HomePage extends PureComponents {
 }
 ```
 - Use fat arrow function assigned to class property instead of common function for UI Component methods
+- Don't ever bind function on render method and use inline style, bad for performance
 ```js
 class Navbar extends PureComponent {
   state = {
@@ -237,11 +238,12 @@ class Navbar extends PureComponent {
   render () {
     <div>
       <button onClick={this.handleClick}>Credits</button>
+      <button onClick={this.handleClick2.bind(this)} style={{ borderColor: 'red' }}>Credits2</button> // very wrong!!! performance suffer because of this!
     </div>
   }
 
   // wrong
-  handleClick (e) {
+  handleClick2 (e) {
     const { onClick } = this.props
     const { menuId } = this.state
 
@@ -273,6 +275,7 @@ sortArray (array) {
 - Sort value props then handler props
 - Embed "on" in front of handler props name to distinguish it with value props
 - Embed "is"/"has"/"should" for boolean variable/props
+- When stateless component has a lot of props, destructure props inside the function
 ```js
 // wrong
 import {
@@ -353,4 +356,69 @@ const Screen = (props) => {
     </div>
   )
 }
+```
+- When stateless component has few props, destructure props on the function declaration
+```js
+const buttonStyle = {
+  color: 'blue'
+}
+
+// wrong
+const BlueButton = (props) => (
+  <button onClick={props.onClick} style={buttonStyle}>
+    {props.children}
+  </button>
+)
+
+// right
+const BlueButton = ({ children, onClick }) => (
+  <button 
+    onClick={onClick}     // make it horizontally concise and spread vertically,
+    style={buttonStyle}   // easier to read
+  >
+    {children}
+  </button>
+)
+```
+- Always use PureComponent for stateful component (container), for stateless component wrap with recompose pure function to ensure best performance
+```js
+// WRONG
+// Button.js
+import React, { Component } from 'react'
+
+class Button extends Component {
+  ...
+}
+
+export default Button
+
+// Input.js
+import React from 'react'
+
+const Input = (props) => (
+  <input ... />
+)
+
+export default Input
+
+
+
+// RIGHT
+import React, { PureComponent } from 'react'
+
+class Button extends PureComponent {
+  ...
+}
+
+export default Button
+
+// Input.js
+import React from 'react'
+import { pure } from 'recompose'
+
+const Input = (props) => (
+  <input ... />
+)
+
+export default pure(Input)
 ```
