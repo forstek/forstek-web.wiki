@@ -1,0 +1,20 @@
+- make sure you understand the requirement (understand the why it's needed)
+- clarify to product owner whether it is valid or not
+- create test case 
+- make UI/UX design
+- confirm to product owner
+- code frontend
+- test functionality (manual testing)
+- test from testing tools (automated testing: unit testing, functional testing, end-to-end testing)
+- write frontend documentation
+- design backend structure
+- confirm the structure to lead engineer
+- code backend
+- test functionality (manual testing)
+- test from testing tools (automated testing)
+- write backend documentation
+- take short video/recording of functionality, put it in comment of the related issue
+- confirm to product owner
+- if everything ok, merge code
+- do automated testing one more time to make sure nothing breaks
+- if works fine, finish, works on other features/issues :D
